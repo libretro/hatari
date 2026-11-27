@@ -324,6 +324,8 @@ endif()
 if(ENABLE_LIBRETRO)
 	if(LIBRETRO_STATIC)
 		set(LIBRETRO_TYPE STATIC)
+	elseif(SWITCH2)
+		set(LIBRETRO_TYPE SHARED)
 	else()
 		set(LIBRETRO_TYPE MODULE)
 	endif()
@@ -463,6 +465,13 @@ if(ENABLE_LIBRETRO)
 		)
 	endif(APPLE)
 
+	if(SWITCH2)
+		set_target_properties(retro-hatari PROPERTIES
+			SUFFIX ".elf"
+			NO_SONAME TRUE
+		)
+	endif(SWITCH2)
+
 	set_target_properties(retro-hatari PROPERTIES
 		PREFIX ""
 		OUTPUT_NAME "hatari_libretro"
@@ -481,4 +490,22 @@ if(ENABLE_LIBRETRO)
 	if(CapsImage_FOUND)
 		target_link_libraries(retro-hatari ${CAPSIMAGE_LIBRARY})
 	endif(CapsImage_FOUND)
+
+	if(SWITCH2)
+		target_link_options(retro-hatari PRIVATE
+			"-Wl,-soname,hatari_libretro_libounce.nro"
+		)
+
+		ounce_create_library_nro(
+			retro-hatari
+			OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/nro"
+		)
+
+		add_custom_command(TARGET retro-hatari POST_BUILD
+			COMMAND "${CMAKE_COMMAND}" -E rename
+			"${CMAKE_BINARY_DIR}/nro/hatari_libretro_libounce.elf"
+			"${CMAKE_BINARY_DIR}/nro/hatari_libretro_libounce.nro"
+			VERBATIM
+		)
+	endif()
 endif(ENABLE_LIBRETRO)
