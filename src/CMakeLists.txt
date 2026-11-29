@@ -324,7 +324,7 @@ endif()
 if(ENABLE_LIBRETRO)
 	if(LIBRETRO_STATIC)
 		set(LIBRETRO_TYPE STATIC)
-	elseif(SWITCH2)
+	elseif(NINTENDO_SWITCH2)
 		set(LIBRETRO_TYPE SHARED)
 	else()
 		set(LIBRETRO_TYPE MODULE)
@@ -465,12 +465,12 @@ if(ENABLE_LIBRETRO)
 		)
 	endif(APPLE)
 
-	if(SWITCH2)
+	if(NINTENDO_SWITCH2)
 		set_target_properties(retro-hatari PROPERTIES
 			SUFFIX ".elf"
 			NO_SONAME TRUE
 		)
-	endif(SWITCH2)
+	endif(NINTENDO_SWITCH2)
 
 	set_target_properties(retro-hatari PROPERTIES
 		PREFIX ""
@@ -491,7 +491,7 @@ if(ENABLE_LIBRETRO)
 		target_link_libraries(retro-hatari ${CAPSIMAGE_LIBRARY})
 	endif(CapsImage_FOUND)
 
-	if(SWITCH2)
+	if(NINTENDO_SWITCH2)
 		target_link_options(retro-hatari PRIVATE
 			"-Wl,-soname,hatari_libretro_libounce.nro"
 		)
